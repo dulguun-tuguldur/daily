@@ -53,7 +53,7 @@ class GitCommitsSource:
                 text=True,
                 check=True,
             )
-        except subprocess.CalledProcessError as e:
+        except (subprocess.CalledProcessError, FileNotFoundError) as e:
             print(f"warning: git log failed for {repo_path}: {e}", file=sys.stderr)
             return
 

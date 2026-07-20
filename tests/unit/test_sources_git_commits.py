@@ -78,3 +78,21 @@ class TestGitCommitsSource:
 
         assert events == []
         assert "warning" in capsys.readouterr().err.lower()
+
+    def test_git_binary_not_found_is_skipped_with_warning(self, tmp_path, monkeypatch, capsys):
+        repo = tmp_path / "repo"
+        repo.mkdir()
+        (repo / ".git").mkdir()  # just needs to look like a repo dir for the is_dir() check
+
+        def _raise_file_not_found(*args, **kwargs):
+            raise FileNotFoundError("git: command not found")
+
+        monkeypatch.setattr("subprocess.run", _raise_file_not_found)
+
+        config = GitConfig(repos=[str(repo)], authors=["x@example.com"])
+        source = GitCommitsSource(config)
+
+        events = list(source.iter_events(date(2026, 7, 21)))
+
+        assert events == []
+        assert "warning" in capsys.readouterr().err.lower()
