@@ -43,6 +43,17 @@ deny    = []
 """
 
 
+def _parse_date(date_: str | None) -> date:
+    """Parse an ISO --date value, exiting cleanly on a malformed input."""
+    if date_ is None:
+        return date.today()
+    try:
+        return date.fromisoformat(date_)
+    except ValueError as e:
+        typer.echo(f"Invalid --date value '{date_}': expected YYYY-MM-DD format.", err=True)
+        raise typer.Exit(code=1) from e
+
+
 @app.command()
 def init() -> None:
     """Write a starter config file to the XDG config path."""
@@ -56,7 +67,7 @@ def init() -> None:
 @app.command()
 def note(text: str, date_: str = typer.Option(None, "--date")) -> None:
     """Append a manual note for a day (defaults to today)."""
-    day = date.fromisoformat(date_) if date_ else date.today()
+    day = _parse_date(date_)
     add_note(day, text)
     typer.echo(f"Recorded note for {day.isoformat()}")
 
@@ -68,7 +79,7 @@ def log(
     stdout: bool = typer.Option(False, "--stdout"),
 ) -> None:
     """Build and write the daily work log."""
-    day = date.fromisoformat(date_) if date_ else date.today()
+    day = _parse_date(date_)
 
     try:
         config = load_config()
