@@ -2,11 +2,14 @@
 # ABOUTME: Parses the model's `- ` bulleted "Main Work"/"Tomorrow" sections from its raw response.
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import date
 
 from daily.llm import LLMBackend
 from daily.prompt import build_summary_prompt
+
+_TOMORROW_HEADING_RE = re.compile(r"^\s*tomorrow\b", re.IGNORECASE | re.MULTILINE)
 
 
 @dataclass
@@ -25,11 +28,10 @@ def _parse_bullets(section_text: str) -> list[str]:
 
 
 def _split_sections(response: str) -> tuple[str, str]:
-    lower = response.lower()
-    tomorrow_index = lower.find("tomorrow")
-    if tomorrow_index == -1:
+    match = _TOMORROW_HEADING_RE.search(response)
+    if match is None:
         return response, ""
-    return response[:tomorrow_index], response[tomorrow_index:]
+    return response[: match.start()], response[match.start() :]
 
 
 def summarize(day: date, evidence: str, notes: list[str], llm: LLMBackend) -> Summary:

@@ -51,3 +51,29 @@ class TestSummarize:
         summary = summarize(date(2026, 7, 21), "evidence", [], llm)
 
         assert summary.main_work == ["real bullet"]
+
+    def test_tomorrow_word_inside_a_bullet_does_not_trigger_a_false_split(self):
+        response = (
+            "Main Work\n"
+            "- prepped tomorrow's release notes\n"
+            "- fixed a bug\n\n"
+            "Tomorrow\n"
+            "- ship the release\n"
+        )
+        llm = FakeLLMBackend(response=response)
+
+        summary = summarize(date(2026, 7, 21), "evidence", [], llm)
+
+        assert summary.main_work == [
+            "prepped tomorrow's release notes",
+            "fixed a bug",
+        ]
+        assert summary.tomorrow == ["ship the release"]
+
+    def test_empty_response_yields_empty_lists(self):
+        llm = FakeLLMBackend(response="")
+
+        summary = summarize(date(2026, 7, 21), "evidence", [], llm)
+
+        assert summary.main_work == []
+        assert summary.tomorrow == []
