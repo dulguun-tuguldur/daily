@@ -12,7 +12,7 @@ from daily.errors import ConfigError
 _DEFAULT_VAULT = "~/Documents/Obsidian Vault"
 _DEFAULT_FOLDER = "Work Logs"
 _DEFAULT_LLM_BACKEND = "ollama"
-_DEFAULT_LLM_MODEL = "llama3.2:3b"
+_DEFAULT_LLM_MODEL = "qwen3:8b"
 _DEFAULT_LLM_HOST = "http://localhost:11434"
 _DEFAULT_LLM_TIMEOUT_S = 120
 _DEFAULT_GIT_AUTHORS = [

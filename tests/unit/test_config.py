@@ -20,7 +20,7 @@ class TestDefaults:
         assert config.obsidian.vault == "~/Documents/Obsidian Vault"
         assert config.obsidian.folder == "Work Logs"
         assert config.llm.backend == "ollama"
-        assert config.llm.model == "llama3.2:3b"
+        assert config.llm.model == "qwen3:8b"
         assert config.llm.host == "http://localhost:11434"
         assert config.llm.timeout_s == 120
         assert config.git.repos == []

@@ -22,7 +22,7 @@ folder = "Work Logs"
 
 [llm]
 backend = "ollama"
-model   = "llama3.2:3b"
+model   = "qwen3:8b"
 host    = "http://localhost:11434"
 timeout_s = 120
 
