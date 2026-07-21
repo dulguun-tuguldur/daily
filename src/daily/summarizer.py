@@ -1,5 +1,5 @@
 # ABOUTME: Turns aggregated evidence + notes into main_work/tomorrow bullet lists via the LLM.
-# ABOUTME: Parses the model's `- ` bulleted "Main Work"/"Tomorrow" sections from its raw response.
+# ABOUTME: Parses the model's bulleted (-, •, *) "Main Work"/"Tomorrow" sections from its response.
 from __future__ import annotations
 
 import re
@@ -10,6 +10,7 @@ from daily.llm import LLMBackend
 from daily.prompt import build_summary_prompt
 
 _TOMORROW_HEADING_RE = re.compile(r"^\s*tomorrow\b", re.IGNORECASE | re.MULTILINE)
+_BULLET_RE = re.compile(r"^[-•*]\s+(.*)$")
 
 
 @dataclass
@@ -22,8 +23,9 @@ def _parse_bullets(section_text: str) -> list[str]:
     bullets = []
     for line in section_text.splitlines():
         line = line.strip()
-        if line.startswith("- "):
-            bullets.append(line[2:].strip())
+        match = _BULLET_RE.match(line)
+        if match:
+            bullets.append(match.group(1).strip())
     return bullets
 
 

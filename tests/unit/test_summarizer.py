@@ -77,3 +77,12 @@ class TestSummarize:
 
         assert summary.main_work == []
         assert summary.tomorrow == []
+
+    def test_accepts_bullet_and_asterisk_markers_too(self):
+        response = "Main Work\n• did a thing\n* did another\nTomorrow\n• next thing\n"
+        llm = FakeLLMBackend(response=response)
+
+        summary = summarize(date(2026, 7, 21), "evidence", [], llm)
+
+        assert summary.main_work == ["did a thing", "did another"]
+        assert summary.tomorrow == ["next thing"]
