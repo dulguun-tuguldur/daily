@@ -1,4 +1,4 @@
-# ABOUTME: Tests aggregator.collect: grouping/sorting across fake sources, per-source failure isolation.
+# ABOUTME: Tests aggregator.collect: grouping/sorting across fake sources, per-source failures.
 from __future__ import annotations
 
 from datetime import date, datetime
