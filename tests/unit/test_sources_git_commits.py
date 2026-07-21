@@ -13,9 +13,7 @@ from daily.sources.git_commits import GitCommitsSource
 def _init_repo(path):
     subprocess.run(["git", "init", "-q", str(path)], check=True)
     subprocess.run(["git", "-C", str(path), "config", "user.name", "Test User"], check=True)
-    subprocess.run(
-        ["git", "-C", str(path), "config", "user.email", "test@example.com"], check=True
-    )
+    subprocess.run(["git", "-C", str(path), "config", "user.email", "test@example.com"], check=True)
 
 
 def _commit(path, message: str, iso_date: str):
