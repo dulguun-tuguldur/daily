@@ -73,6 +73,7 @@ class TestLog:
         assert result.exit_code == 0
         assert "did a thing" in result.stdout
         assert not (vault / "Work Logs" / "2026-07-21.md").exists()
+        assert "Wrote" not in result.stdout
 
     def test_log_writes_into_the_vault(self, tmp_path, monkeypatch):
         vault = tmp_path / "vault"

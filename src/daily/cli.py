@@ -97,7 +97,10 @@ def log(
             return
 
         path = write(config.obsidian, day, document, dry_run=dry_run)
-        typer.echo(f"Wrote {path}")
+        if dry_run:
+            typer.echo(f"(dry run, not written) {path}")
+        else:
+            typer.echo(f"Wrote {path}")
         typer.echo(document)
     except DailyError as e:
         typer.echo(str(e), err=True)
